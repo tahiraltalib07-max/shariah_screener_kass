@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import Header from "@/components/Header";
 import AnalysisSetup from "@/components/AnalysisSetup";
+import { getApiUrl } from "@/lib/api";
 import TabBar from "@/components/TabBar";
 import ResearchTab from "@/components/ResearchTab";
 import NewsTab from "@/components/NewsTab";
@@ -35,7 +36,7 @@ export default function Dashboard() {
     setPicksLoading(true);
     setPicksError(null);
 
-    fetch("/api/picks/rank", {
+    fetch(getApiUrl("/api/picks/rank"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({}),
