@@ -661,7 +661,7 @@ def paper_trading_trades():
 
         if conditions:
             query += " WHERE " + " AND ".join(conditions)
-        query += " ORDER BY t.timestamp DESC LIMIT %s"
+        query += " ORDER BY t.created_at DESC LIMIT %s"
         params.append(limit)
 
         cur.execute(query, params)
@@ -680,7 +680,7 @@ def paper_trading_trades():
                 "total_value": float(t["total_value"]),
                 "confidence": float(t["confidence"]) if t["confidence"] else None,
                 "reasoning": t["reasoning"],
-                "timestamp": t["timestamp"].isoformat() if t["timestamp"] else None,
+                "timestamp": t["created_at"].isoformat() if t["created_at"] else None,
             } for t in trades],
         })
 
@@ -701,7 +701,7 @@ def paper_trading_snapshots():
             SELECT ps.*, s.strategy_name
             FROM portfolio_snapshots ps
             JOIN simulations s ON ps.simulation_id = s.id
-            ORDER BY ps.timestamp ASC
+            ORDER BY ps.created_at ASC
         """)
         rows = cur.fetchall()
         conn.close()
@@ -712,7 +712,7 @@ def paper_trading_snapshots():
             if name not in snapshots:
                 snapshots[name] = []
             snapshots[name].append({
-                "timestamp": r["timestamp"].isoformat(),
+                "timestamp": r["created_at"].isoformat(),
                 "cash": float(r["cash"]),
                 "portfolio_value": float(r["portfolio_value"]),
                 "total_pnl": float(r["total_pnl"]),
