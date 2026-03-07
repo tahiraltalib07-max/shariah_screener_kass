@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { Newspaper, TrendingUp, TrendingDown, Minus, Loader2, AlertCircle, ExternalLink } from "lucide-react";
+import { getApiUrl } from "@/lib/api";
 
 interface AnalysisConfig {
   tickers: string[];
@@ -75,7 +76,7 @@ export default function NewsTab({ config }: { config: AnalysisConfig }) {
     setLoading(true);
     setError(null);
 
-    fetch("/api/news/sentiment", {
+    fetch(getApiUrl("/api/news/sentiment"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ tickers: config.tickers }),
