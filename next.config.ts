@@ -7,8 +7,32 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/:path*",
-        destination: `${apiUrl}/api/:path*`,
+        source: "/api/health",
+        destination: `${apiUrl}/api/health`,
+      },
+      {
+        source: "/api/tickers/:path*",
+        destination: `${apiUrl}/api/tickers/:path*`,
+      },
+      {
+        source: "/api/research/:path*",
+        destination: `${apiUrl}/api/research/:path*`,
+      },
+      {
+        source: "/api/news/:path*",
+        destination: `${apiUrl}/api/news/:path*`,
+      },
+      {
+        source: "/api/picks/:path*",
+        destination: `${apiUrl}/api/picks/:path*`,
+      },
+      {
+        source: "/api/shariah/:path*",
+        destination: `${apiUrl}/api/shariah/:path*`,
+      },
+      {
+        source: "/api/paper-trading/:path*",
+        destination: `${apiUrl}/api/paper-trading/:path*`,
       },
     ];
   },
