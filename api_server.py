@@ -9,7 +9,11 @@ from datetime import datetime, timezone
 from paper_trader import STRATEGY_CONFIGS
 
 app = Flask(__name__)
-CORS(app, origins=os.environ.get("CORS_ORIGINS", "*").split(","))
+cors_origins = os.environ.get("CORS_ORIGINS", "")
+if cors_origins and cors_origins != "*":
+    CORS(app, origins=cors_origins.split(","), supports_credentials=False)
+else:
+    CORS(app)
 
 PICKS_CACHE_DIR = os.path.join(os.path.dirname(__file__), ".cache")
 os.makedirs(PICKS_CACHE_DIR, exist_ok=True)
