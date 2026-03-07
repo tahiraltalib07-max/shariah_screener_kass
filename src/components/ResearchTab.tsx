@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { TrendingUp, Shield, BarChart3, Activity, AlertCircle, Loader2, CheckCircle, XCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { getApiUrl } from "@/lib/api";
 
 interface AnalysisConfig {
   tickers: string[];
@@ -118,7 +119,7 @@ export default function ResearchTab({ config }: { config: AnalysisConfig }) {
     setLoading(true);
     setError(null);
 
-    fetch("/api/research/run", {
+    fetch(getApiUrl("/api/research/run"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(config),
