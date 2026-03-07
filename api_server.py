@@ -9,11 +9,15 @@ from datetime import datetime, timezone
 from paper_trader import STRATEGY_CONFIGS
 
 app = Flask(__name__)
-cors_origins = os.environ.get("CORS_ORIGINS", "")
-if cors_origins and cors_origins != "*":
-    CORS(app, origins=cors_origins.split(","), supports_credentials=False)
-else:
-    CORS(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
+
+
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type,Authorization"
+    response.headers["Access-Control-Allow-Methods"] = "GET,POST,OPTIONS"
+    return response
 
 PICKS_CACHE_DIR = os.path.join(os.path.dirname(__file__), ".cache")
 os.makedirs(PICKS_CACHE_DIR, exist_ok=True)
