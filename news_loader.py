@@ -1,13 +1,21 @@
 import pandas as pd
 import yfinance as yf
 from typing import List, Dict
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
-import torch
 import functools
+
+_HAS_TRANSFORMERS = False
+try:
+    from transformers import AutoTokenizer, AutoModelForSequenceClassification
+    import torch
+    _HAS_TRANSFORMERS = True
+except ImportError:
+    pass
 
 
 @functools.lru_cache(maxsize=1)
 def _load_finbert():
+    if not _HAS_TRANSFORMERS:
+        return None, None
     model_name = "ProsusAI/finbert"
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForSequenceClassification.from_pretrained(model_name)
@@ -16,7 +24,11 @@ def _load_finbert():
 
 
 def score_headline_sentiment(headline: str) -> float:
+    if not _HAS_TRANSFORMERS:
+        return 0.0
     tokenizer, model = _load_finbert()
+    if tokenizer is None:
+        return 0.0
 
     inputs = tokenizer(
         headline,
@@ -40,8 +52,12 @@ def score_headline_sentiment(headline: str) -> float:
 def score_headlines_batch(headlines: List[str], batch_size: int = 32) -> List[float]:
     if not headlines:
         return []
+    if not _HAS_TRANSFORMERS:
+        return [0.0] * len(headlines)
 
     tokenizer, model = _load_finbert()
+    if tokenizer is None:
+        return [0.0] * len(headlines)
     scores = []
 
     for i in range(0, len(headlines), batch_size):
