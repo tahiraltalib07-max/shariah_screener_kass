@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Header from "@/components/Header";
 import { useUser } from "@clerk/nextjs";
+import { getApiUrl } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import {
   TrendingUp,
@@ -98,9 +99,9 @@ export default function PaperTradingPage() {
   const fetchData = useCallback(async () => {
     try {
       const [statusRes, tradesRes, snapshotsRes] = await Promise.all([
-        fetch("/api/paper-trading/status"),
-        fetch("/api/paper-trading/trades?limit=500"),
-        fetch("/api/paper-trading/snapshots"),
+        fetch(getApiUrl("/api/paper-trading/status")),
+        fetch(getApiUrl("/api/paper-trading/trades?limit=500")),
+        fetch(getApiUrl("/api/paper-trading/snapshots")),
       ]);
 
       const statusData = await statusRes.json();
@@ -146,7 +147,7 @@ export default function PaperTradingPage() {
 
   const handleControl = async (action: string) => {
     try {
-      const res = await fetch("/api/paper-trading/control", {
+      const res = await fetch(getApiUrl("/api/paper-trading/control"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action }),
