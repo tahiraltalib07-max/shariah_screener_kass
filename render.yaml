@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: shariah-screener-api
+    runtime: python
+    buildCommand: pip install -r render_requirements.txt
+    startCommand: gunicorn api_server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+    plan: free
