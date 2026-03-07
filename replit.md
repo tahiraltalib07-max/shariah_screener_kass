@@ -90,6 +90,37 @@ An AI-driven quantitative trading research platform (a KASS Ventures creation) t
 - `Start application` — `bash start.sh` (builds Next.js then runs production server on port 5000)
 - `API Server` — `python api_server.py` (console, port 5001)
 
+## Deployment (Split Architecture)
+
+### Vercel (Frontend — Free Tier)
+- Deploy the Next.js frontend from the GitHub repo
+- Set these environment variables in Vercel:
+  - `NEXT_PUBLIC_API_URL` — Your Render backend URL (e.g., `https://shariah-screener-api.onrender.com`)
+  - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` — Clerk publishable key
+  - `CLERK_SECRET_KEY` — Clerk secret key
+- When `NEXT_PUBLIC_API_URL` is set, frontend calls the backend directly
+- When not set (local dev), calls go through Next.js rewrites to `localhost:5001`
+
+### Render (Backend — Free Tier)
+- Deploy from the same GitHub repo
+- Uses `render.yaml` for configuration
+- Build command: `pip install -r render_requirements.txt`
+- Start command: `gunicorn api_server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120`
+- Set these environment variables in Render:
+  - `DATABASE_URL` — PostgreSQL connection string
+  - `CORS_ORIGINS` — Comma-separated allowed origins (e.g., `https://your-app.vercel.app`)
+- Free tier spins down after 15 min idle (cold start ~30-60s on first request)
+
+### Deployment Files
+- `vercel.json` — Vercel build configuration
+- `render.yaml` — Render service configuration
+- `render_requirements.txt` — Python dependencies for Render (separate from pyproject.toml)
+- `.env.example` — Template for all required environment variables
+- `src/lib/api.ts` — API URL helper (reads NEXT_PUBLIC_API_URL)
+
+### GitHub Repository
+- https://github.com/tahiraltalib07-max/shariah_screener_kass
+
 ## Important Notes
 - Next.js runs in **production mode** (build + start) to avoid OOM kills in dev mode
 - Code changes require restarting the "Start application" workflow to trigger a rebuild
